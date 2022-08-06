@@ -88,31 +88,27 @@
 %-------------------------------------------------------------------------------
 %                            PERSONAL INFORMATION
 %-------------------------------------------------------------------------------
-%% mandatory information
-% your name
-\cvname{Panda Bear}
-% job title/career
-\cvjobtitle{Panda Scientist,\\[0.2em] Panda of the Year}
 
 %% optional information
 % profile picture
-\cvprofilepic{pics/profile.png}
+\cvprofilepic{pics/\VAR{ basic.picture }}
 
 % NOTE: ordering in sidebar will mimic the following order
 % date of birth
-\cvbirthday{\today}
+\cvbirthday{\VAR{ basic.date_of_birth }}
 % short address/location, use \newline if more than 1 line is required
-\cvaddress{Park Ave.~1, 555 555 B-Woods}
+\cvaddress{\VAR{ basic.address.streetOne }, \VAR{ basic.address.streetTwo }, \VAR{ basic.address.city }, \VAR{ basic.address.postcode }, \VAR{ basic.address.country }}
 % phone number
-\cvphone{+86 555 555 555}
+\cvphone{\VAR{ basic.contact.mobile }}
 % personal website
-\cvsite{https://pandascience.net}
+\BLOCK{ for website in basic.websites }\cvsite{\VAR{ website.url }}
+\BLOCK{ endfor }
 % email address
-\cvmail{panda@bamboo.cn}
+\cvmail{\VAR{ basic.contact.email }}
 % pgp key
-\cvkey{4096R/FF00FF00}{0xAABBCCDDFF00FF00}
+%\cvkey{4096R/FF00FF00}{0xAABBCCDDFF00FF00}
 % any other custom entry
-\cvcustomdata{\faFlag}{Chinese}
+\cvcustomdata{\faFlag}{\BLOCK{ for nationality in basic.nationalities }\VAR{ nationality.name }\BLOCK{ if !loop.last }, \BLOCK{ endif }\BLOCK{ endfor }}
 
 %-------------------------------------------------------------------------------
 %                              SIDEBAR 1st PAGE
@@ -124,33 +120,31 @@
 	\graphicspath{{pics/flags/shiny/}}
 
 	% social network accounts incl. proper hyperlinks
-	\profilesection{Social Network}
-		\begin{icontable}{2.5em}{1em}
-			\social{\aiOverleafSquare}
-				{https://de.overleaf.com/latex/templates/forty-seconds-cv/pztcktmyngsk}
-				{Overleaf Template Link}
-			\social{\faGithub}
-				{https://github.com/PandaScience/FortySecondsCV}
-				{Github Project Page Link}
-		\end{icontable}
+	%\profilesection{Social Network}
+	%	\begin{icontable}{2.5em}{1em}
+	%		\social{\aiOverleafSquare}
+	%			{https://de.overleaf.com/latex/templates/forty-seconds-cv/pztcktmyngsk}
+	%			{Overleaf Template Link}
+	%		\social{\faGithub}
+	%			{https://github.com/PandaScience/FortySecondsCV}
+	%			{Github Project Page Link}
+	%	\end{icontable}
 
 	\profilesection{Languages}
-		\pointskill{\flag{CN.png}}{Chinese}{5}
-		\pointskill{\flag{DE.png}}{German}{3}
-	\pointskill{\flag{GB.png}}{English}{3}
-	\pointskill{\flag{FR.png}}{French}{3}
+        \BLOCK{ for language in languages }\pointskill{\flag{\VAR{ language.flag }.png}}{\VAR{ language.name }}{\VAR{ language.grade }}
+        \BLOCK{ endfor }
 
 	\profilesection{Hard Skills}
-		\skill{\faBalanceScale}{Sleeping almost all day}
-		\skill{\faSitemap}{Eating a lot of bamboo sprouts}
-		\skill{\faGraduationCap}{Relaxing rest of the day}
+		\skill{\faBalanceScale}{\VAR{ basic.name.first }}
+		\skill{\faSitemap}{\VAR{ basic.name.first }}
+		\skill{\faGraduationCap}{\VAR{ basic.name.first }}
 
 	\profilesection{Soft Skills}
-		\pointskill{\faHome}{Looking Cute}{4}[4]
-			\skill[1.8em]{\faCompress}{No need to specify further}
-		\pointskill{\faChild}{Chillin' hard}{3}[4]
-			\skill[1.8em]{\faCompress}{On a tree}
-			\skill[1.8em]{\faCompress}{In the grass}
+		\pointskill{\faHome}{\VAR{ basic.name.first }}{4}[4]
+        \skill[1.8em]{\faCompress}{\VAR{ basic.name.first }}
+		\pointskill{\faChild}{\VAR{ basic.name.first }}{3}[4]
+		\skill[1.8em]{\faCompress}{\VAR{ basic.name.first }}
+		\skill[1.8em]{\faCompress}{\VAR{ basic.name.first }}
 }
 
 
@@ -218,6 +212,13 @@
 \begin{document}
 
 \makefrontsidebar
+
+\cvsection{{\VAR{ basic.name.first } \VAR{ basic.name.last }}}
+%% mandatory information
+% your name
+% job title/career
+%\cvjobtitle{\VAR{ basic.name.first }Panda Scientist,\\[0.2em] \VAR{ basic.name.first }Panda of the Year}
+
 
 \cvsection{Working Experience}
 \begin{cvtable}[3]
