@@ -13,8 +13,8 @@
 # All configuration values have a default; values that are commented out
 # serve to show the default.
 
-import sys
 import os
+import sys
 
 # If extensions (or modules to document with autodoc) are in another
 # directory, add these directories to sys.path here. If the directory is
@@ -56,7 +56,12 @@ master_doc = 'index'
 
 # General information about the project.
 project = u'PyResume Builder'
-copyright = u"2017, Wayne Warren"
+copyright = u"2022, Emanuele Cannizzaro"
+
+
+author = "Maxime GASTON"
+
+version = "dev"
 
 # The version info for the project you're documenting, acts as replacement
 # for |version| and |release|, also used in various other places throughout
@@ -79,7 +84,7 @@ release = pyresume.__version__
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
-exclude_patterns = ['_build']
+exclude_patterns = ['_build', "Thumbs.db", ".DS_Store"]
 
 # The reST default role (used for this markup: `text`) to use for all
 # documents.
@@ -124,6 +129,7 @@ html_theme = 'alabaster'
 # The name for this set of Sphinx documents.  If None, it defaults to
 # "<project> v<release> documentation".
 #html_title = None
+html_title = "YAML Resume Documentation ({})".format(version)
 
 # A shorter title for the navigation bar.  Default is the same as
 # html_title.
@@ -132,6 +138,7 @@ html_theme = 'alabaster'
 # The name of an image file (relative to this directory) to place at the
 # top of the sidebar.
 #html_logo = None
+html_logo = "_static/yaml-resume.png"
 
 # The name of an image file (within the static path) to use as favicon
 # of the docs.  This file should be a Windows icon file (.ico) being
@@ -170,6 +177,7 @@ html_static_path = ['_static']
 
 # If true, links to the reST sources are added to the pages.
 #html_show_sourcelink = True
+html_show_sourcelink = False
 
 # If true, "Created using Sphinx" is shown in the HTML footer.
 # Default is True.
@@ -190,6 +198,8 @@ html_static_path = ['_static']
 # Output file base name for HTML help builder.
 htmlhelp_basename = 'pyresumedoc'
 
+html_sidebars = {
+    "**": ["globaltoc.html", "relations.html", "sourcelink.html", "searchbox.html"]
 
 # -- Options for LaTeX output ------------------------------------------
 

@@ -1,71 +1,82 @@
-<p align="center">
-  <a href="https://github.com/philipempl/modern-latex-cv">
-    <img alt="Modern LaTeX CV" title="CV" src="https://raw.githubusercontent.com/philem208/modern-latex-cv/master/resources/logo.jpg" width="400">
-  </a>
-</p>
+# yaml-resume
 
+![](https://yaml-resume.com/logo.png)
 
-<p align="center">
-  A professional and modern LaTeX CV.
-</p>
+[![PyPI version](https://badge.fury.io/py/yaml-resume.svg)](https://badge.fury.io/py/yaml-resume)
+![tests](https://github.com/notsag/yaml_resume/actions/workflows/build.yml/badge.svg?branch=master)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=notsag_yaml-resume&metric=alert_status)](https://sonarcloud.io/dashboard?id=notsag_yaml-resume)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Python 3.6+](https://img.shields.io/badge/python-3.6%7C3.7%7C3.8-blue.svg)](https://www.python.org/downloads/)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/ambv/black)
+=======
 
+## Purpose
 
-## 
+This is an open source initiative to create a YAML-based resume.
 
-[![made-with-latex](https://img.shields.io/badge/Made%20with-LaTeX-1f425f.svg)](https://www.latex-project.org/)
-[![GitHub release](https://img.shields.io/github/release/philipempl/modern-latex-cv.svg)](https://GitHub.com/philipempl/modern-latex-cv/releases/)
-[![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/philipempl/modern-latex-cv/issues)
-[![GitHub issues](https://img.shields.io/github/issues/philipempl/modern-latex-cv.svg)](https://GitHub.com/philipempl/modern-latex-cv/issues/)
-[![GitHub issues-closed](https://img.shields.io/github/issues-closed/philipempl/modern-latex-cv.svg)](https://GitHub.com/philipempl/modern-latex-cv.js/issues?q=is%3Aissue+is%3Aclosed)
-[![HitCount](http://hits.dwyl.com/philem/modern-latex-cv.svg)](http://hits.dwyl.com/philem/modern-latex-cv)
+## Getting Started
 
+### Install
 
+Package is available on Pypi : 
 
-If you find this repository useful, I would appreciate :star:. This CV is based on an existing [LaTeX template](https://www.xm1math.net/texmaker/) and packs it into a nice modern, but also simple design. The tex folder contains a German version and an English version of the template. 
+```
+pip install yaml-resume
+```
 
-## Preview
-<p align="center">
-  <img src = "https://raw.githubusercontent.com/philem208/modern-latex-cv/master/resources/cover_letter.jpg" width=500>
-</p>
-<p align="center">
-  <img src = "https://raw.githubusercontent.com/philem208/modern-latex-cv/master/resources/cv-1.jpg" width=500>
-</p>
-<p align="center">
-  <img src = "https://raw.githubusercontent.com/philem208/modern-latex-cv/master/resources/cv-2.jpg" width=500>
-</p>
+### Usage
 
+Init a new resume through an interactive cli:
 
+```
+yaml-resume init FILENAME
+```
 
-## Build Process
+Validate your yaml resume:
 
-- clone or download this repository
-- setup any LaTeX environment,  e.g. [TEXMaker](https://www.xm1math.net/texmaker/) or [Overleaf](https://de.overleaf.com/project/new/template/18551?id=52307932&latexEngine=pdflatex&mainFile=main.tex&templateName=modern-latex-cv&texImage=texlive-full%3A2021.1) 
-- build it with pdflatex
+```
+yaml-resume validate FILENAME
+```
 
+Export you resume in html or pdf:
 
+```
+yaml-resume export FILENAME [-t <theme>] [-e <html|pdf>] [-i <picture>] [-o <output-file>]
+```
 
+## Contributions
 
+Please have a look at the [contributing guide](https://github.com/notsag/yaml-resume/blob/master/CONTRIBUTING.md) and the [code of conduct](https://github.com/notsag/yaml-resume/blob/master/CODE_OF_CONDUCT.md).
 
+### TL;DR
 
-# automated-cover-letter
-this application generate cover letters for job application 
+You can ask for features/report bugs using Github issues.
+You can submit work using Github Pull Requests.
 
-## install latex in your PC(like MiKTeX)
+To test development version without installing : 
 
-## usage 
-- change coverletter_new.tex with your information for first time
-- run `python app.py -c "company name" -l "location" -t "job title" -s "sentence about company"`
-- it will generate a pdf 
+```
+# To install dependencies
+python3 -m pip install -r requirements.txt
+python3 -m pip install pytest pytest-cov black pre-commit
 
-## example
+# To run the cli
+python3 -m yaml_resume
 
+# To run the test suite
+python3 -m pytest --cov=yaml_resume tests/
 
-![alt text](https://github.com/arnabdeypolimi/automated-cover-letter/blob/master/image.png)
+# To install pre-commit hook
+pre-commit install
+```
 
+## Credits
 
-[https://github.com/moderncv/moderncv](https://github.com/moderncv/moderncv)
-[https://github.com/posquit0/Awesome-CV](https://github.com/posquit0/Awesome-CV)
-[https://github.com/philipempl/modern-latex-cv](https://github.com/philipempl/modern-latex-cv)
+This project was inspired by : [JSON Resume](https://github.com/jsonresume).
 
-
-
+Special thanks to all contributors of the following projects used by yaml-resume :
+ - [click](https://palletsprojects.com/p/click/)
+ - [cerberus](https://python-cerberus.org)
+ - [PyYAML](https://pyyaml.org/)
+ - [jinja2](https://palletsprojects.com/p/jinja/)
+ - [WeasyPrint](https://weasyprint.org/)
