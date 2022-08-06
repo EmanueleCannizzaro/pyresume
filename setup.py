@@ -15,10 +15,8 @@ with open("pyresume/__init__.py") as f:
 
 requirements = [
     'Click>=6.0',
-    'pyyaml',
-    #'PyYAML==3.12',
-    'jinja2',
-    #'jinja2==2.10.1',
+    'PyYAML==5.4',
+    'jinja2==2.11.3',
 ]
 
 test_requirements = [
